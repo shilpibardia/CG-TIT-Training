@@ -32,11 +32,14 @@ public static void main(String[] args) {
 
     if(zone == 'N'){
         baseCharge = weight * 12;
-    } else if(zone == 'S'){
+    } 
+    else if(zone == 'S'){
         baseCharge = weight * 15;
-    } else if(zone == 'E'){
+    } 
+    else if(zone == 'E'){
         baseCharge = weight * 18;
-    } else if(zone == 'W'){
+    } 
+    else if(zone == 'W'){
         baseCharge = weight * 14;
     }
 
