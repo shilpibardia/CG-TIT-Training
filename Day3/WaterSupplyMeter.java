@@ -15,9 +15,38 @@ Usage Charge: Rs 1770.00 | Levy (12%): Rs 212.40 | Total: Rs 1982.40
  */
 
 package Day3;
+import java.util.Scanner;
 
 public class WaterSupplyMeter {
-    static void calculate(int WaterQuantity){
-        
-    }    
+    
+    public static void main(String[] args){
+
+        Scanner sc= new Scanner(System.in);
+        double WaterQuantity=sc.nextDouble();
+
+        double usageCharge=0.0;
+
+        double leavy = 0.0;
+        double rebate = 0.0;
+
+        if(WaterQuantity<=20){
+            usageCharge = WaterQuantity*15;
+        }
+        else if(WaterQuantity<=50){
+            usageCharge=(20*15)+(WaterQuantity-20)*28;
+        }
+        else{
+            usageCharge=(20*15)+(30*28)+(WaterQuantity-50)*42;
+            if(WaterQuantity>60){
+                leavy= usageCharge*0.12;
+            }
+        }
+        if(WaterQuantity<15){
+            rebate=100;
+        }  
+        double total = usageCharge-rebate+leavy;
+
+        System.out.printf("Usage Charge: Rs %.2f | Levy (12%%): Rs %.2f | Total: Rs %.2f", usageCharge, leavy, total);
+         
+    }
 }
